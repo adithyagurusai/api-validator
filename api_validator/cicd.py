@@ -38,18 +38,18 @@ def validate_in_ci(api_id: str, db_path: str = "validation.db", fail_on_violatio
         
         # Exit with error if violations found and fail_on_violations is True
         if fail_on_violations and not result['passed']:
-            print(f"\n❌ API validation failed! Blocking deployment.")
+            print(f"\nAPI validation failed! Blocking deployment.")
             sys.exit(1)
         
         if result['passed']:
-            print(f"\n✅ API validation passed! Safe to deploy.")
+            print(f"\nAPI validation passed! Safe to deploy.")
         else:
-            print(f"\n⚠️  API validation completed with warnings (fail_on_violations=False).")
+            print(f"\nAPI validation completed with warnings (fail_on_violations=False).")
         
         return result
         
     except Exception as e:
-        print(f"❌ Error during API validation: {str(e)}")
+        print(f"Error during API validation: {str(e)}")
         if fail_on_violations:
             sys.exit(1)
         else:
@@ -71,7 +71,7 @@ def register_api_for_ci(name: str, base_url: str, existing_spec: Optional[Dict] 
     validator = APIValidator(db_path)
     api_id = validator.register_api(name, base_url, existing_spec)
     
-    print(f"✅ API registered successfully!")
+    print(f"API registered successfully!")
     print(f"   Name: {name}")
     print(f"   Base URL: {base_url}")
     print(f"   API ID: {api_id}")
@@ -102,7 +102,7 @@ def get_api_status_for_ci(api_id: str, db_path: str = "validation.db") -> Dict:
         
         return status
     except Exception as e:
-        print(f"❌ Error getting API status: {str(e)}")
+        print(f"Error getting API status: {str(e)}")
         return {"error": str(e)}
 
 def validate_multiple_apis(api_ids: List[str], db_path: str = "validation.db", fail_on_any_violation: bool = True) -> Dict:
@@ -130,12 +130,12 @@ def validate_multiple_apis(api_ids: List[str], db_path: str = "validation.db", f
             results[api_id] = result
             all_passed = all_passed and result['passed']
             
-            status = "✅ PASS" if result['passed'] else "❌ FAIL"
+            status = "PASS" if result['passed'] else "FAIL"
             print(f"  Status: {status}")
             print(f"  Violations: {result['summary']['total_violations']}")
             
         except Exception as e:
-            print(f"  ❌ Error validating API {api_id}: {str(e)}")
+            print(f"  Error validating API {api_id}: {str(e)}")
             results[api_id] = {"passed": False, "error": str(e)}
             all_passed = False
     
@@ -153,12 +153,12 @@ def validate_multiple_apis(api_ids: List[str], db_path: str = "validation.db", f
     print(f"  Failed: {summary['failed_apis']}")
     
     if not all_passed and fail_on_any_violation:
-        print(f"\n❌ CI/CD validation failed! Blocking deployment.")
+        print(f"\nCI/CD validation failed! Blocking deployment.")
         sys.exit(1)
     elif all_passed:
-        print(f"\n✅ All APIs validated successfully! Safe to deploy.")
+        print(f"\nAll APIs validated successfully! Safe to deploy.")
     else:
-        print(f"\n⚠️  Some APIs had violations, but continuing (fail_on_any_violation=False).")
+        print(f"\nSome APIs had violations, but continuing (fail_on_any_violation=False).")
     
     return summary
 
@@ -176,7 +176,7 @@ def setup_ci_environment(db_path: str = "validation.db") -> APIValidator:
     os.makedirs(os.path.dirname(os.path.abspath(db_path)) if os.path.dirname(db_path) else '.', exist_ok=True)
     
     validator = APIValidator(db_path)
-    print(f"✅ CI/CD environment setup complete!")
+    print(f"CI/CD environment setup complete!")
     print(f"   Database: {db_path}")
     
     return validator
