@@ -148,3 +148,5 @@ cython_debug/
 
 # PyCharm
 #.idea/
+.setup.py
+.setup.sh
